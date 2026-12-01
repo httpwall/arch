@@ -1,0 +1,25 @@
+# pacman hooks of httpwall-bin: the same steps as the other packages (usr/lib/httpwall/package-functions.sh).
+post_install() {
+  . /usr/lib/httpwall/package-functions.sh
+  hw_user
+  hw_files
+  hw_udp_buffers
+  hw_reload
+  hw_log "enable it with: systemctl enable --now httpwall-firewall httpwall"
+}
+
+post_upgrade() {
+  . /usr/lib/httpwall/package-functions.sh
+  hw_user
+  hw_files
+  hw_udp_buffers
+  hw_reload
+  hw_restart
+}
+
+pre_remove() {
+  . /usr/lib/httpwall/package-functions.sh
+  hw_setup_undo || return 1
+  hw_stop
+  hw_firewall_remove
+}
